@@ -2,6 +2,9 @@
 
 A modern web-based serial terminal with macro support, session recording, and user authentication. Built with Python Flask backend and vanilla JavaScript frontend using Web Serial API.
 
+## Demo
+A demo is available on https://h3.nuclearrambo.com:5000
+
 ## Features
 
 - **Serial Communication**: Direct browser-to-serial device communication using Web Serial API
