@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serial Terminal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="app.js" as="script">
+    <style>
+        /* Critical CSS inline for faster rendering */
+        body { font-family: 'Courier New', monospace; background-color: #1e1e1e; color: #ffffff; margin: 0; padding: 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .hidden { display: none !important; }
+        #loginSection { max-width: 400px; margin: 100px auto; text-align: center; background-color: #2d2d2d; padding: 30px; border-radius: 8px; border: 1px solid #444; }
+        #loginSection h2 { margin-bottom: 20px; color: #4CAF50; }
+        .form-group { display: flex; flex-direction: column; gap: 10px; }
+        .form-group input { padding: 10px; border: 1px solid #555; border-radius: 4px; background-color: #3d3d3d; color: #ffffff; font-size: 14px; }
+        .form-group button { padding: 10px; border: none; border-radius: 4px; background-color: #4CAF50; color: white; cursor: pointer; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Section -->
+        <div id="loginSection" class="section">
+            <h2>Serial Terminal Login</h2>
+            <div class="form-group">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button id="loginBtn">Login</button>
+                <button id="registerBtn">Register</button>
+            </div>
+        </div>
+
+        <!-- Main Terminal Interface -->
+        <div id="mainInterface" class="hidden">
+            <!-- Header with user info and logout -->
+            <div class="header">
+                <span id="welcomeText">Welcome, <span id="currentUser"></span></span>
+                <button id="logoutBtn">Logout</button>
+            </div>
+
+        <!-- Serial Connection Controls -->
+        <div class="controls">
+            <div class="connection-controls">
+                <select id="baudRate">
+                    <option value="300">300</option>
+                    <option value="1200">1200</option>
+                    <option value="2400">2400</option>
+                    <option value="4800">4800</option>
+                    <option value="9600">9600</option>
+                    <option value="19200">19200</option>
+                    <option value="38400">38400</option>
+                    <option value="57600">57600</option>
+                    <option value="115200" selected>115200</option>
+                    <option value="230400">230400</option>
+                    <option value="460800">460800</option>
+                    <option value="921600">921600</option>
+                </select>
+                <button id="connectBtn">Connect</button>
+                <button id="disconnectBtn" disabled>Disconnect</button>
+                <span id="connectionStatus">Disconnected</span>
+                <button id="diagnosticBtn" style="background-color: #ff9800; font-size: 12px; padding: 4px 8px;">Diagnostic</button>
+            </div>
+
+                <!-- Session Recording Controls -->
+                <div class="recording-controls">
+                    <input type="text" id="sessionExtraText" placeholder="Session description (optional)">
+                    <button id="startRecordingBtn">Start Recording</button>
+                    <button id="stopRecordingBtn" disabled>Stop Recording</button>
+                    <span id="recordingStatus">Not recording</span>
+                </div>
+            </div>
+
+            <!-- Terminal and Input Area -->
+            <div class="terminal-container">
+                <div id="terminal" class="terminal"></div>
+                <div class="input-area">
+                    <input type="text" id="commandInput" placeholder="Enter command (use $XX for hex, e.g., $0A for line feed)" disabled>
+                    <button id="sendBtn" disabled>Send</button>
+                    <button id="clearBtn">Clear Terminal</button>
+                </div>
+            </div>
+
+            <!-- Macros Panel -->
+            <div class="macros-panel">
+                <div class="macros-header">
+                    <h3>Macros</h3>
+                    <div class="macro-buttons">
+                        <button id="addMacroBtn">Add Macro</button>
+                        <button id="importMacrosBtn">Import</button>
+                        <button id="exportMacrosBtn">Export</button>
+                    </div>
+                </div>
+                <div id="macrosList" class="macros-list"></div>
+            </div>
+        </div>
+
+        <!-- Macro Edit Modal -->
+        <div id="macroModal" class="modal hidden">
+            <div class="modal-content">
+                <h3 id="modalTitle">Add Macro</h3>
+                <div class="form-group">
+                    <input type="text" id="macroName" placeholder="Macro name" required>
+                    <textarea id="macroContent" placeholder="Macro content (use $XX for hex)" rows="3"></textarea>
+                    <div class="modal-buttons">
+                        <button id="saveMacroBtn">Save</button>
+                        <button id="cancelMacroBtn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- File Input for Import -->
+        <input type="file" id="fileInput" accept=".json" style="display: none;">
+    </div>
+
+    <script src="app.js" defer></script>
+</body>
+</html>

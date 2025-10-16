@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  serial-terminal:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data
+      - ./certs:/app/certs
+    environment:
+      - FLASK_ENV=production
+      - USE_HTTPS=true
+    restart: unless-stopped
+    container_name: serial-terminal
